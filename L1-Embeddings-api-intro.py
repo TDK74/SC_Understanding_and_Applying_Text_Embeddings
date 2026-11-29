@@ -5,6 +5,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 from vertexai.language_models import TextEmbeddingModel
 from utils import authenticate
 
+
 ## ------------------------------------------------------ ##
 credentials, PROJECT_ID = authenticate()
 
@@ -15,18 +16,13 @@ print(PROJECT_ID)
 REGION = 'us-central1'
 
 ## ------------------------------------------------------ ##
-
-vertexai.init(project = PROJECT_ID,
-              location = REGION,
-              credentials = credentials)
+vertexai.init(project = PROJECT_ID, location = REGION, credentials = credentials)
 
 ## ------------------------------------------------------ ##
-embedding_model = TextEmbeddingModel.from_pretrained(
-                    "textembedding-gecko@001")
+embedding_model = TextEmbeddingModel.from_pretrained("textembedding-gecko@001")
 
 ## ------------------------------------------------------ ##
-embedding = embedding_model.get_embeddings(
-            ["life"])
+embedding = embedding_model.get_embeddings(["life"])
 
 ## ------------------------------------------------------ ##
 vector = embedding[0].values
@@ -34,8 +30,7 @@ print(f"Length = {len(vector)}")
 print(vector[ : 34])
 
 ## ------------------------------------------------------ ##
-embedding = embedding_model.get_embeddings(
-            ["What is the meaning of life?"])
+embedding = embedding_model.get_embeddings(["What is the meaning of life?"])
 
 ## ------------------------------------------------------ ##
 vector = embedding[0].values
@@ -43,14 +38,9 @@ print(f"Length = {len(vector)}")
 print(vector[ : 34])
 
 ## ------------------------------------------------------ ##
-emb_1 = embedding_model.get_embeddings(
-    ["What is the meaning of life?"]) # 42!
-
-emb_2 = embedding_model.get_embeddings(
-    ["How does one spend their time well on Earth?"])
-
-emb_3 = embedding_model.get_embeddings(
-    ["Would you like a salad?"])
+emb_1 = embedding_model.get_embeddings(["What is the meaning of life?"])
+emb_2 = embedding_model.get_embeddings(["How does one spend their time well on Earth?"])
+emb_3 = embedding_model.get_embeddings(["Would you like a salad?"])
 
 vec_1 = [emb_1[0].values]
 vec_2 = [emb_2[0].values]
@@ -103,5 +93,6 @@ embedding_2 = embedding_model.get_embeddings([in_2])
 ## ------------------------------------------------------ ##
 vector_1 = embedding_1[0].values
 print(vector_1[ : 4])
+
 vector_2 = embedding_2[0].values
 print(vector_2[ : 4])
