@@ -13,10 +13,11 @@ credentials, PROJECT_ID = authenticate()
 print(PROJECT_ID)
 
 ## ------------------------------------------------------ ##
-REGION = 'us-central1'
+REGION = 'europe-central2'
 
 ## ------------------------------------------------------ ##
-vertexai.init(project = PROJECT_ID, location = REGION, credentials = credentials)
+
+vertexai.init(project= PROJECT_ID, location= REGION, credentials= credentials)
 
 ## ------------------------------------------------------ ##
 embedding_model = TextEmbeddingModel.from_pretrained("textembedding-gecko@001")
@@ -72,11 +73,11 @@ emb_array_2 = np.stack(embeddings_2)
 print(emb_array_2.shape)
 
 ## ------------------------------------------------------ ##
-emb_1_mean = emb_array_1.mean(axis = 0)
+emb_1_mean = emb_array_1.mean(axis= 0)
 print(emb_1_mean.shape)
 
 ## ------------------------------------------------------ ##
-emb_2_mean = emb_array_2.mean(axis = 0)
+emb_2_mean = emb_array_2.mean(axis= 0)
 
 ## ------------------------------------------------------ ##
 print(emb_1_mean[ : 4])
