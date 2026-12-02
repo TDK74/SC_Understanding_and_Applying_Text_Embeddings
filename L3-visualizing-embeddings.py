@@ -5,8 +5,9 @@ import vertexai
 
 from sklearn.decomposition import PCA
 from sklearn.metrics.pairwise import cosine_similarity
-from vertexai.language_models import TextEmbeddingModel
 from utils import authenticate, plot_2D, plot_heatmap
+from vertexai.language_models import TextEmbeddingModel
+
 
 ## ------------------------------------------------------ ##
 credentials, PROJECT_ID = authenticate()
@@ -15,9 +16,7 @@ credentials, PROJECT_ID = authenticate()
 REGION = 'us-central1'
 
 ## ------------------------------------------------------ ##
-vertexai.init(project = PROJECT_ID,
-            location = REGION,
-            credentials = credentials)
+vertexai.init(project = PROJECT_ID, location = REGION, credentials = credentials)
 
 ## ------------------------------------------------------ ##
 in_1 = "Missing flamingo discovered at swimming pool"
@@ -31,14 +30,13 @@ in_7 = "TypeScript, C++ or Java? All are great!"
 input_text_lst_news = [in_1, in_2, in_3, in_4, in_5, in_6, in_7]
 
 ## ------------------------------------------------------ ##
-embedding_model = TextEmbeddingModel.from_pretrained(
-                    "textembedding-gecko@001")
+embedding_model = TextEmbeddingModel.from_pretrained("textembedding-gecko@001")
 
 ## ------------------------------------------------------ ##
 embeddings = []
+
 for input_text in input_text_lst_news:
-    emb = embedding_model.get_embeddings(
-                [input_text])[0].values
+    emb = embedding_model.get_embeddings([input_text])[0].values
     embeddings.append(emb)
 
 embeddings_array = np.array(embeddings)
@@ -60,22 +58,16 @@ print(new_values)
 plot_2D(new_values[ : , 0], new_values[ : , 1], input_text_lst_news)
 
 ## ------------------------------------------------------ ##
-in_1 = """He couldn't desert
-            his post at the power plant."""
-
-in_2 = """The power plant needed
-            him at the time."""
-
-in_3 = """Cacti are able to
-            withstand dry environments."""
-
-in_4 = """Desert plants can
-            survive droughts."""
+in_1 = """He couldn't desert his post at the power plant."""
+in_2 = """The power plant needed him at the time."""
+in_3 = """Cacti are able to withstand dry environments."""
+in_4 = """Desert plants can survive droughts."""
 
 input_text_lst_sim = [in_1, in_2, in_3, in_4]
 
 ## ------------------------------------------------------ ##
 embeddings = []
+
 for input_text in input_text_lst_sim:
     emb = embedding_model.get_embeddings([input_text])[0].values
     embeddings.append(emb)
