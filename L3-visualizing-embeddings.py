@@ -13,10 +13,10 @@ from vertexai.language_models import TextEmbeddingModel
 credentials, PROJECT_ID = authenticate()
 
 ## ------------------------------------------------------ ##
-REGION = 'us-central1'
+REGION = 'europe-central2'
 
 ## ------------------------------------------------------ ##
-vertexai.init(project = PROJECT_ID, location = REGION, credentials = credentials)
+vertexai.init(project= PROJECT_ID, location= REGION, credentials= credentials)
 
 ## ------------------------------------------------------ ##
 in_1 = "Missing flamingo discovered at swimming pool"
@@ -46,7 +46,7 @@ print("Shape: " + str(embeddings_array.shape))
 print(embeddings_array)
 
 ## ------------------------------------------------------ ##
-PCA_model = PCA(n_components = 2)
+PCA_model = PCA(n_components= 2)
 PCA_model.fit(embeddings_array)
 new_values = PCA_model.transform(embeddings_array)
 
@@ -77,7 +77,7 @@ embeddings_array = np.array(embeddings)
 ## ------------------------------------------------------ ##
 y_labels = input_text_lst_sim
 
-plot_heatmap(embeddings_array, y_labels = y_labels, title = "Embeddings Heatmap")
+plot_heatmap(embeddings_array, y_labels= y_labels, title= "Embeddings Heatmap")
 
 ## ------------------------------------------------------ ##
 def compare(embeddings, idx1, idx2):
