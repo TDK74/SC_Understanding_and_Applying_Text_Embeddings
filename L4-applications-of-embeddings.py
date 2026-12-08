@@ -69,7 +69,6 @@ for language in language_list:
                     500
             """
 
-
     language_df = run_bq_query(query)
     language_df["category"] = language
     so_df = pd.concat([so_df, language_df], ignore_index = True)
@@ -78,7 +77,7 @@ for language in language_list:
 so_df = pd.read_csv('so_database_app.csv')
 
 # %%
-so_df
+print(so_df)
 
 # %%
 model = TextEmbeddingModel.from_pretrained("textembedding-gecko@001")
@@ -94,7 +93,7 @@ batches = generate_batches(sentences = so_questions)
 
 # %%
 batch = next(batches)
-len(batch)
+print(len(batch))
 
 # %%
 def encode_texts_to_embeddings(sentences):
@@ -110,7 +109,7 @@ def encode_texts_to_embeddings(sentences):
 batch_embeddings = encode_texts_to_embeddings(batch)
 
 # %%
-f"{len(batch_embeddings)} embeddings of size {len(batch_embeddings[0])}"
+print(f"{len(batch_embeddings)} embeddings of size {len(batch_embeddings[0])}")
 
 # %%
 so_questions = so_df.input_text.tolist()
@@ -121,7 +120,7 @@ question_embeddings = encode_text_to_embedding_batched(sentences = so_questions,
 # %%
 so_df = pd.read_csv('so_database_app.csv')
 so_questions = so_df.input_text.tolist()
-so_df.head()
+print(so_df.head())
 
 # %%
 with open('question_embeddings_app.pkl', 'rb') as file:
@@ -174,7 +173,7 @@ print(embeddings_array)
 so_df = pd.read_csv('so_database_app.csv')
 new_row = pd.Series([input_text, None, "baking"], index = so_df.columns)
 so_df.loc[len(so_df) + 1] = new_row
-so_df.tail()
+print(so_df.tail())
 
 # %%
 clf = IsolationForest(contamination = 0.005, random_state = 2)
@@ -185,22 +184,22 @@ preds = clf.fit_predict(embeddings_array)
 print(f"{len(preds)} predictions. Set of possible values: {set(preds)}")
 
 # %%
-so_df.loc[preds == -1]
+print(so_df.loc[preds == -1])
 
 # %%
 so_df = so_df.drop(so_df.index[-1])
 
 # %%
-so_df
+print(so_df)
 
 # %%
 so_df = pd.read_csv('so_database_app.csv')
 X = question_embeddings
-X.shape
+print(X.shape)
 
 # %%
 y = so_df['category'].values
-y.shape
+print(y.shape)
 
 # %%
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size = 0.2, random_state = 2)
@@ -222,7 +221,6 @@ print("Accuracy: ", accuracy)
 i = 2
 label = so_df.loc[i, 'category']
 question = so_df.loc[i, 'input_text']
-
 question_embedding = model.get_embeddings([question])[0].values
 pred = clf.predict([question_embedding])
 
