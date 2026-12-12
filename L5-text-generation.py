@@ -8,10 +8,10 @@ from vertexai.language_models import TextGenerationModel
 credentials, PROJECT_ID = authenticate()
 
 # %%
-REGION = 'us-central1'
+REGION = 'europe-central2'
 
 # %%
-vertexai.init(project = PROJECT_ID, location = REGION, credentials = credentials)
+vertexai.init(project= PROJECT_ID, location= REGION, credentials= credentials)
 
 # %%
 generation_model = TextGenerationModel.from_pretrained("text-bison@001")
@@ -20,7 +20,7 @@ generation_model = TextGenerationModel.from_pretrained("text-bison@001")
 prompt = "I'm a high school student. Recommend me a programming activity to improve my skills."
 
 # %%
-print(generation_model.predict(prompt = prompt).text)
+print(generation_model.predict(prompt= prompt).text)
 
 # %%
 prompt = """ I'm a high school student. Which of these activities do you suggest and why:
@@ -30,7 +30,7 @@ prompt = """ I'm a high school student. Which of these activities do you suggest
         """
 
 # %%
-print(generation_model.predict(prompt = prompt).text)
+print(generation_model.predict(prompt= prompt).text)
 
 # %%
 prompt = """ A bright and promising wildlife biologist named Jesse Plank (Amara Patel) is \
@@ -49,7 +49,7 @@ prompt = """ A bright and promising wildlife biologist named Jesse Plank (Amara 
         """
 
 # %%
-response = generation_model.predict(prompt = prompt)
+response = generation_model.predict(prompt= prompt)
 
 print(response.text)
 
@@ -61,7 +61,7 @@ prompt = "Complete the sentence: \
             As I prepared the picture frame, I reached into my toolkit to fetch my: "
 
 # %%
-response = generation_model.predict(prompt = prompt, temperature = temperature, )
+response = generation_model.predict(prompt= prompt, temperature= temperature, )
 
 # %%
 print(f"[temperature = {temperature}]")
@@ -74,7 +74,7 @@ top_p = 0.2
 prompt = "Write an advertisement for jackets that involves blue elephants and avocados."
 
 # %%
-response = generation_model.predict(prompt = prompt, temperature = 0.9, top_p = top_p, )
+response = generation_model.predict(prompt= prompt, temperature= 0.9, top_p= top_p, )
 
 # %%
 print(f"[top_p = {top_p}]")
