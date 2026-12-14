@@ -29,15 +29,13 @@ print("Shape: " + str(so_database.shape))
 print(so_database)
 
 # %%
-embedding_model = TextEmbeddingModel.from_pretrained(
-    "textembedding-gecko@001")
+embedding_model = TextEmbeddingModel.from_pretrained("textembedding-gecko@001")
 
 # %%
 so_questions = so_database.input_text.tolist()
-question_embeddings = encode_text_to_embedding_batched(
-            sentences = so_questions,
-            api_calls_per_second = 20/60,
-            batch_size = 5)
+question_embeddings = encode_text_to_embedding_batched(sentences = so_questions,
+                                                        api_calls_per_second = 20/60,
+                                                        batch_size = 5)
 
 # %%
 with open('question_embeddings_app.pkl', 'rb') as file:
@@ -58,8 +56,7 @@ query = ['How to concat dataframes pandas']
 query_embedding = embedding_model.get_embeddings(query)[0].values
 
 # %%
-cos_sim_array = cosine_similarity([query_embedding],
-                                  list(so_database.embeddings.values))
+cos_sim_array = cosine_similarity([query_embedding], list(so_database.embeddings.values))
 
 # %%
 cos_sim_array.shape
@@ -68,8 +65,7 @@ cos_sim_array.shape
 index_doc_cosine = np.argmax(cos_sim_array)
 
 # %%
-index_doc_distances = distances_argmin([query_embedding], 
-                                       list(so_database.embeddings.values))[0]
+index_doc_distances = distances_argmin([query_embedding], list(so_database.embeddings.values))[0]
 
 # %%
 so_database.input_text[index_doc_cosine]
@@ -78,29 +74,23 @@ so_database.input_text[index_doc_cosine]
 so_database.output_text[index_doc_cosine]
 
 # %%
-generation_model = TextGenerationModel.from_pretrained(
-    "text-bison@001")
+generation_model = TextGenerationModel.from_pretrained("text-bison@001")
 
 # %%
-context = "Question: " + so_database.input_text[index_doc_cosine] +\
-"\n Answer: " + so_database.output_text[index_doc_cosine]
+context = ("Question: " + so_database.input_text[index_doc_cosine] + "\n Answer: " +
+            so_database.output_text[index_doc_cosine])
 
 # %%
-prompt = f"""Here is the context: {context}
-             Using the relevant information from the context,
-             provide an answer to the query: {query}."
-             If the context doesn't provide \
-             any relevant information, \
-             answer with \
-             [I couldn't find a good match in the \
-             document database for your query]
-             """
+prompt = f""" Here is the context: {context}
+            Using the relevant information from the context, provide an answer to the query: \
+            {query}.
+            If the context doesn't provide any relevant information, answer with [I couldn't find \
+            a good match in the document database for your query].
+        """
 
 # %%
 t_value = 0.2
-response = generation_model.predict(prompt = prompt,
-                                    temperature = t_value,
-                                    max_output_tokens = 1024)
+response = generation_model.predict(prompt= prompt, temperature = t_value, max_output_tokens = 1024)
 
 display(Markdown(response.text))
 
@@ -111,8 +101,7 @@ query = ['How to make the perfect lasagna']
 query_embedding = embedding_model.get_embeddings(query)[0].values
 
 # %%
-cos_sim_array = cosine_similarity([query_embedding],
-                                  list(so_database.embeddings.values))
+cos_sim_array = cosine_similarity([query_embedding],list(so_database.embeddings.values))
 
 # %%
 cos_sim_array
@@ -121,31 +110,26 @@ cos_sim_array
 index_doc = np.argmax(cos_sim_array)
 
 # %%
-context = so_database.input_text[index_doc] + \
-"\n Answer: " + so_database.output_text[index_doc]
+context = so_database.input_text[index_doc] + "\n Answer: " + so_database.output_text[index_doc]
 
 # %%
-prompt = f"""Here is the context: {context}
-             Using the relevant information from the context,
-             provide an answer to the query: {query}."
-             If the context doesn't provide \
-             any relevant information, answer with \
-             [I couldn't find a good match in the \
-             document database for your query]
-             """
+prompt = f""" Here is the context: {context}
+            Using the relevant information from the context, provide an answer to the query: \
+            {query}.
+            If the context doesn't provide any relevant information, answer with [I couldn't find \
+            a good match in the document database for your query].
+        """
 
 # %%
 t_value = 0.2
-response = generation_model.predict(prompt = prompt,
-                                    temperature = t_value,
-                                    max_output_tokens = 1024)
+response = generation_model.predict(prompt= prompt, temperature = t_value, max_output_tokens = 1024)
 display(Markdown(response.text))
 
 # %%
 index = create_index(embedded_dataset = question_embeddings,
-                     num_leaves = 25,
-                     num_leaves_to_search = 10,
-                     training_sample_size = 2000)
+                    num_leaves = 25,
+                    num_leaves_to_search = 10,
+                    training_sample_size = 2000)
 
 # %%
 query = "how to concat dataframes pandas"
@@ -157,7 +141,7 @@ neighbors, distances = index.search(query_embedding, final_num_neighbors = 1)
 end = time.time()
 
 for id, dist in zip(neighbors, distances):
-    print(f"[docid:{id}] [{dist}] -- {so_database.input_text[int(id)][:125]}...")
+    print(f"[docid: {id}] [{dist}] -- {so_database.input_text[int(id)][ : 125]} ...")
 
 print("Latency (ms):", 1000 * (end - start))
 
@@ -168,6 +152,7 @@ cos_sim_array = cosine_similarity([query_embedding], list(so_database.embeddings
 index_doc = np.argmax(cos_sim_array)
 end = time.time()
 
-print(f"[docid:{index_doc}] [{np.max(cos_sim_array)}] -- {so_database.input_text[int(index_doc)][:125]}...")
+print(f"[docid: {index_doc}] [{np.max(cos_sim_array)}]"
+    f"-- {so_database.input_text[int(index_doc)][ : 125]} ...")
 
-print("Latency (ms):", 1000 * (end - start))
+print("Latency (ms): ", 1000 * (end - start))
