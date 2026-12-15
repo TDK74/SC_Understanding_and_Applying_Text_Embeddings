@@ -47,7 +47,7 @@ with open('question_embeddings_app.pkl', 'rb') as file:
 so_database['embeddings'] = question_embeddings.tolist()
 
 # %%
-so_database
+print(so_database)
 
 # %%
 query = ['How to concat dataframes pandas']
@@ -59,7 +59,7 @@ query_embedding = embedding_model.get_embeddings(query)[0].values
 cos_sim_array = cosine_similarity([query_embedding], list(so_database.embeddings.values))
 
 # %%
-cos_sim_array.shape
+print(cos_sim_array.shape)
 
 # %%
 index_doc_cosine = np.argmax(cos_sim_array)
@@ -68,10 +68,10 @@ index_doc_cosine = np.argmax(cos_sim_array)
 index_doc_distances = distances_argmin([query_embedding], list(so_database.embeddings.values))[0]
 
 # %%
-so_database.input_text[index_doc_cosine]
+print(so_database.input_text[index_doc_cosine])
 
 # %%
-so_database.output_text[index_doc_cosine]
+print(so_database.output_text[index_doc_cosine])
 
 # %%
 generation_model = TextGenerationModel.from_pretrained("text-bison@001")
@@ -104,7 +104,7 @@ query_embedding = embedding_model.get_embeddings(query)[0].values
 cos_sim_array = cosine_similarity([query_embedding],list(so_database.embeddings.values))
 
 # %%
-cos_sim_array
+print(cos_sim_array)
 
 # %%
 index_doc = np.argmax(cos_sim_array)
@@ -152,7 +152,7 @@ cos_sim_array = cosine_similarity([query_embedding], list(so_database.embeddings
 index_doc = np.argmax(cos_sim_array)
 end = time.time()
 
-print(f"[docid: {index_doc}] [{np.max(cos_sim_array)}]"
+print(f"[docid: {index_doc}] [{np.max(cos_sim_array)}] "
     f"-- {so_database.input_text[int(index_doc)][ : 125]} ...")
 
 print("Latency (ms): ", 1000 * (end - start))
