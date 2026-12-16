@@ -16,10 +16,10 @@ from utils import authenticate, create_index, encode_text_to_embedding_batched
 credentials, PROJECT_ID = authenticate()
 
 # %%
-REGION = 'us-central1'
+REGION = 'europe-central2'
 
 # %%
-vertexai.init(project = PROJECT_ID, location = REGION, credentials = credentials)
+vertexai.init(project= PROJECT_ID, location= REGION, credentials= credentials)
 
 # %%
 so_database = pd.read_csv('so_database_app.csv')
@@ -33,9 +33,9 @@ embedding_model = TextEmbeddingModel.from_pretrained("textembedding-gecko@001")
 
 # %%
 so_questions = so_database.input_text.tolist()
-question_embeddings = encode_text_to_embedding_batched(sentences = so_questions,
-                                                        api_calls_per_second = 20/60,
-                                                        batch_size = 5)
+question_embeddings = encode_text_to_embedding_batched(sentences= so_questions,
+                                                        api_calls_per_second= 20 / 60,
+                                                        batch_size= 5)
 
 # %%
 with open('question_embeddings_app.pkl', 'rb') as file:
@@ -90,7 +90,7 @@ prompt = f""" Here is the context: {context}
 
 # %%
 t_value = 0.2
-response = generation_model.predict(prompt= prompt, temperature = t_value, max_output_tokens = 1024)
+response = generation_model.predict(prompt= prompt, temperature= t_value, max_output_tokens= 1024)
 
 display(Markdown(response.text))
 
@@ -122,14 +122,14 @@ prompt = f""" Here is the context: {context}
 
 # %%
 t_value = 0.2
-response = generation_model.predict(prompt= prompt, temperature = t_value, max_output_tokens = 1024)
+response = generation_model.predict(prompt= prompt, temperature= t_value, max_output_tokens= 1024)
 display(Markdown(response.text))
 
 # %%
-index = create_index(embedded_dataset = question_embeddings,
-                    num_leaves = 25,
-                    num_leaves_to_search = 10,
-                    training_sample_size = 2000)
+index = create_index(embedded_dataset= question_embeddings,
+                    num_leaves= 25,
+                    num_leaves_to_search= 10,
+                    training_sample_size= 2000)
 
 # %%
 query = "how to concat dataframes pandas"
@@ -137,13 +137,13 @@ query = "how to concat dataframes pandas"
 # %%
 start = time.time()
 query_embedding = embedding_model.get_embeddings([query])[0].values
-neighbors, distances = index.search(query_embedding, final_num_neighbors = 1)
+neighbors, distances = index.search(query_embedding, final_num_neighbors= 1)
 end = time.time()
 
 for id, dist in zip(neighbors, distances):
     print(f"[docid: {id}] [{dist}] -- {so_database.input_text[int(id)][ : 125]} ...")
 
-print("Latency (ms):", 1000 * (end - start))
+print("Latency (ms): ", 1000 * (end - start))
 
 # %%
 start = time.time()
