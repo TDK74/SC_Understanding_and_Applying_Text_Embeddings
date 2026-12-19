@@ -5,11 +5,12 @@ from google.oauth2.service_account import Credentials
 
 
 # %%
-key_path = 'your_key.json'
+key_path = 'your_service_account_key_file.json'
 
 # %%
-credentials = Credentials.from_service_account_file(key_path,
-                                        scopes= ['https://www.googleapis.com/auth/cloud-platform'])
+web_addr = ['https://www.googleapis.com/auth/cloud-platform']
+
+credentials = Credentials.from_service_account_file(key_path, scopes= web_addr)
 
 if credentials.expired:
     credentials.refresh(Request())
